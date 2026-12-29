@@ -556,7 +556,7 @@ export default {
         exportDialog: false,
         twentyFourHourClock: localStorage.getItem("twentyFourHourClock") == "true",
         autoDark: localStorage.getItem("autoDark") == "true",
-        enableBells: localStorage.getItem("virtualBells") != "false",
+        // enableBells: localStorage.getItem("virtualBells") != "false",
         enableNotifications: localStorage.getItem("enableNotifications") == "true",
         showColors: localStorage.getItem("showPeriodColors") == "true",
         periodColors: JSON.parse(localStorage.getItem("periodColors")) || ["blue2", "red2", "green2", "yellow2", "orange2", "teal2", "purple2"],
@@ -745,10 +745,10 @@ export default {
       if (window.gtag) window.gtag('set', 'user_properties', { 'showPeriodColors': showColors.toString() });
     },
     /** Handles changes to the virtual bells toggle setting. */
-    "settings.enableBells"(enabled) {
-      localStorage.setItem("virtualBells", enabled.toString());
-      if (window.gtag) window.gtag('set', 'user_properties', { 'virtualBells': enabled.toString() });
-    },
+    // "settings.enableBells"(enabled) {
+    //  localStorage.setItem("virtualBells", enabled.toString());
+    //  if (window.gtag) window.gtag('set', 'user_properties', { 'virtualBells': enabled.toString() });
+    // },
     "settings.enableNotifications"(enabled) {
       if (!window.Notification) return;
 
@@ -896,9 +896,9 @@ export default {
         await this.setCalendar(this.$route);
       }
     });
-    const startTone = new Audio("/tones/start.mp3");
-    const endTone = new Audio("/tones/end.mp3");
-    startTone.volume = endTone.volume = 0.7;
+    // const startTone = new Audio("/tones/start.mp3");
+    // const endTone = new Audio("/tones/end.mp3");
+    // startTone.volume = endTone.volume = 0.7;
     this.socket.on("pong", () => {
       let now = new Date();
       this.io.lastConnected = now;
