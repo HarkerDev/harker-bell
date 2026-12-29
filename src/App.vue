@@ -896,9 +896,9 @@ export default {
         await this.setCalendar(this.$route);
       }
     });
-    const startTone = new Audio("/tones/start.mp3");
-    const endTone = new Audio("/tones/end.mp3");
-    startTone.volume = endTone.volume = 0.7;
+    // const startTone = new Audio("/tones/start.mp3");
+    // const endTone = new Audio("/tones/end.mp3");
+    // startTone.volume = endTone.volume = 0.7;
     this.socket.on("pong", () => {
       let now = new Date();
       this.io.lastConnected = now;
